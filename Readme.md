@@ -8,7 +8,9 @@ A face-swap detector trained on Celeb-DF v2. It scores face crops from a video w
 
 > Research demo trained on Celeb-DF v2. It can be wrong and must not be used as proof.
 
-**Demo:** not deployed yet.
+**Live demo:** https://deepfake-face-swap-detector.onrender.com
+
+The demo runs on a free server. The first visit can take about a minute to wake it, and a video can take a few minutes (a 5-second test clip took about 95 seconds). Uploads are deleted after scoring.
 
 ## Results
 
@@ -137,6 +139,19 @@ Score one video or image with a model you trained (weights are not in this repo)
 python inference.py --checkpoint checkpoints/both.pt --input clip.mp4
 ```
 
+### Run the demo on your PC
+
+Use a separate environment. From the repository root, after training `both`:
+
+```bash
+pip install -r backend/requirements.txt onnx
+python demo/export_model.py       # writes demo/models (not in this repo)
+pip install -r demo/requirements.txt
+python demo/app.py                # opens on http://127.0.0.1:7860
+```
+
+The demo uses ONNX Runtime instead of PyTorch so that it fits a small server. `backend/tests/test_demo.py` checks that it gives the same scores.
+
 ## Files
 
 | Path | Purpose |
@@ -148,6 +163,7 @@ python inference.py --checkpoint checkpoints/both.pt --input clip.mp4
 | `backend/inference.py` | Face cropping, scoring and Grad-CAM |
 | `backend/audit.py`, `backend/leakage_checks.py` | Data audit and leakage checks |
 | `backend/plots.py`, `backend/report.py` | Figures and tables from saved files |
+| `demo/` | The web demo and the ONNX export script |
 | `backend/results/` | Saved metrics, predictions and training history |
 
 ## References

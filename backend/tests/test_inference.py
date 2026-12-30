@@ -29,7 +29,7 @@ def test_cropper_reproduces_saved_crops():
         cls = "Celeb-fake" if label else "Celeb-real"
         frames = inference.sample_video(data.ROOT / "raw_videos" / cls / f"{video}.mp4")
         for path in saved[:5]:
-            crop, _ = cropper(frames[int(path.stem.split("_")[1])])
+            crop, _, _ = cropper(frames[int(path.stem.split("_")[1])])
             a = np.asarray(crop, dtype=int)
             b = np.asarray(Image.open(path).convert("RGB"), dtype=int)
             diffs.append(np.abs(a - b).mean())

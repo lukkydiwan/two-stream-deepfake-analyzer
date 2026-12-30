@@ -21,3 +21,5 @@ backend/archive/srm.ipynb
 backend/archive/image2.1.png
 backend/archive/plots/image1.1.png
 backend/archive/plots/image6.4.png
+# exported weights: keep out of the public repo
+demo/models/

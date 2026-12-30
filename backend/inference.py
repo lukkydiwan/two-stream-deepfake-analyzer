@@ -64,17 +64,17 @@ class FaceCropper:
         self.mtcnn = MTCNN(image_size=IMAGE_SIZE, margin=MARGIN, device=device)
 
     def __call__(self, rgb):
-        """RGB uint8 array -> (PIL crop or None, number of faces detected)."""
+        """RGB uint8 array -> (PIL crop or None, number of faces, detector confidence for the crop)."""
         from facenet_pytorch.models.utils.detect_face import extract_face
-        boxes, _ = self.mtcnn.detect(rgb)
+        boxes, probs = self.mtcnn.detect(rgb)
         if boxes is None or len(boxes) == 0:
-            return None, 0
+            return None, 0, 0.0
         face = extract_face(rgb, boxes[0], IMAGE_SIZE, MARGIN)  # boxes are sorted largest first
         face = face.permute(1, 2, 0).numpy().astype(np.uint8)
         ok, buf = cv2.imencode(".jpg", cv2.cvtColor(face, cv2.COLOR_RGB2BGR))
         if not ok:
             raise RuntimeError("Could not encode the face crop")
-        return Image.open(io.BytesIO(buf.tobytes())).convert("RGB"), len(boxes)
+        return Image.open(io.BytesIO(buf.tobytes())).convert("RGB"), len(boxes), float(probs[0])
 
 
 def sample_video(path, num_frames=FRAMES_PER_VIDEO):
@@ -111,7 +111,7 @@ def main():
     else:
         frames = sample_video(path) if path.suffix.lower() in VIDEO_EXTS else [np.asarray(Image.open(path).convert("RGB"))]
         cropper = FaceCropper(device)
-        crops = [c for c, _ in map(cropper, frames) if c is not None]
+        crops = [c for c, _, _ in map(cropper, frames) if c is not None]
         if not crops:
             raise SystemExit("No face found.")
     probs = score_crops(model, crops, device)

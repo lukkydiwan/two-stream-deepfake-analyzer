@@ -86,3 +86,17 @@ Same split and settings for all modes: seed 42, batch 24, AdamW lr 1e-4, weight 
 - Second attempt also FAILED: pip 23.0.1 ran out of memory reading the cached PyTorch file. README now upgrades pip first.
 - Third attempt passed in a new environment: `pip check` clean, CUDA available, 14 passed / 6 skipped without the dataset, 20 passed with it, and the same `both` scores as the original environment on two training clips.
 - Face-containing files under `backend/archive` are git-ignored and stay local.
+
+## Phase 6 - demo (local only so far)
+- `backend/app.py`: Gradio, `both` model, tested on torch 2.8.0 (CPU). 15 validation videos match the saved scores within 0.001.
+- Free hosting (checked 2026-12-30): Hugging Face CPU Gradio Spaces need PRO; ZeroGPU is free for up to 2 Spaces
+  (verified email, account older than 30 days, torch >= 2.8). Render's free plan has 512 MB; the demo peaks near 1360 MB, so it does not fit.
+- Celeb-DF terms (request form): non-commercial research only; items 3 and 4 forbid distributing "any derived data".
+  Whether trained weights count is not stated. Weights are not published until the owner decides.
+- The owner chose Render, with the model kept private. `demo/` is a PyTorch-free version (ONNX Runtime + NumPy) of the same `both` model:
+  scores within about 0.001 of the saved results; face boxes identical to MTCNN on 65 sampled frames.
+  Peak memory 282 MB on a normal clip and 409 MB on a 1080p clip (Windows), against Render's 512 MB.
+- `demo/models/` is git-ignored in the public repo. The private deployment copy is outside this repo.
+- Live on Render's free plan: https://deepfake-face-swap-detector.onrender.com, deployed from a private repo.
+  Tested live with a public-domain portrait, never dataset files: a 5-second 480p video took 94 s with the same result as locally,
+  a broken file gave the clear message, a photo worked, and the model file cannot be downloaded from the site.
