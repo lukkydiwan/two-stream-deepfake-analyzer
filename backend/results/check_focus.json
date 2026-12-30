@@ -1,0 +1,37 @@
+{
+  "mask_area_fraction": 0.5537607073783875,
+  "fill": "ImageNet mean colour",
+  "modes": {
+    "rgb": {
+      "video_auc": {
+        "original": 0.9928405572755419,
+        "face_only": 0.6011996904024768,
+        "background_only": 0.5108359133126934
+      },
+      "gradcam_share_on_face": {
+        "rgb": 0.5788698242360557
+      }
+    },
+    "srm": {
+      "video_auc": {
+        "original": 0.983359133126935,
+        "face_only": 0.5218653250773994,
+        "background_only": 0.5048374613003096
+      },
+      "gradcam_share_on_face": {
+        "srm": 0.7259251545227066
+      }
+    },
+    "both": {
+      "video_auc": {
+        "original": 0.9932275541795665,
+        "face_only": 0.6638931888544891,
+        "background_only": 0.43343653250773995
+      },
+      "gradcam_share_on_face": {
+        "rgb": 0.5926484766952153,
+        "srm": 0.6488327342484065
+      }
+    }
+  }
+}

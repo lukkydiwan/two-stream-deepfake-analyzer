@@ -1,0 +1,35 @@
+{
+  "pairs_found": 55,
+  "pairs_used": 55,
+  "frames_used": 322,
+  "frames_skipped": 8,
+  "modes": {
+    "rgb": {
+      "mean_fake_probability": {
+        "real": 0.029398827481880576,
+        "fake": 0.8546056145971471,
+        "real_scene_fake_face": 0.8136179252104325,
+        "fake_scene_real_face": 0.0475648708415181
+      },
+      "score_follows_face": 55
+    },
+    "srm": {
+      "mean_fake_probability": {
+        "real": 0.04311896389834131,
+        "fake": 0.6352490591054613,
+        "real_scene_fake_face": 0.5273194380273873,
+        "fake_scene_real_face": 0.0808200333213035
+      },
+      "score_follows_face": 54
+    },
+    "both": {
+      "mean_fake_probability": {
+        "real": 0.03169639942883792,
+        "fake": 0.8881827595559033,
+        "real_scene_fake_face": 0.85695223049684,
+        "fake_scene_real_face": 0.05019084707420248
+      },
+      "score_follows_face": 55
+    }
+  }
+}

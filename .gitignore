@@ -1,0 +1,23 @@
+# dataset and face crops: never commit
+backend/raw_videos/
+backend/processed/
+backend/new_test_data/
+backend/sample_video/
+# environments, weights, scratch output
+backend/venv/
+.venv/
+backend/checkpoints/
+backend/smoke/
+backend/results/audit_frames.csv
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+# secrets
+.env
+*.token
+# old files that show dataset faces: keep local
+backend/archive/frame.ipynb
+backend/archive/srm.ipynb
+backend/archive/image2.1.png
+backend/archive/plots/image1.1.png
+backend/archive/plots/image6.4.png

@@ -1,13 +1,11 @@
-torch
-torchvision 
-torchaudio
-efficientnet-pytorch
-facenet-pytorch
-opencv-python
-albumentations
-tqdm
-numpy
-pandas
-matplotlib
-sklearn
-pytorch-gradcam
+# Python 3.10. For an NVIDIA GPU, install torch and torchvision first (see README).
+torch==2.7.1
+torchvision==0.22.1
+facenet-pytorch==2.5.3
+opencv-python-headless==4.13.0.92
+numpy==2.2.6
+pandas==2.3.3
+pillow==12.2.0
+scikit-learn==1.7.2
+matplotlib==3.10.8
+pytest

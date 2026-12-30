@@ -1,0 +1,80 @@
+{
+  "ids_compared": 59,
+  "videos_used": 498,
+  "same_id_similarity": {
+    "p5": 0.748241999745369,
+    "median": 0.8851623833179474,
+    "min": 0.4826909601688385
+  },
+  "different_id_similarity": {
+    "median": 0.0447927862405777,
+    "max": 0.604423999786377
+  },
+  "suspect_pairs_above_same_id_p5": [],
+  "closest_pairs": [
+    {
+      "ids": [
+        "id16",
+        "id17"
+      ],
+      "similarity": 0.6044,
+      "crosses_splits": false
+    },
+    {
+      "ids": [
+        "id45",
+        "id54"
+      ],
+      "similarity": 0.5824,
+      "crosses_splits": true
+    },
+    {
+      "ids": [
+        "id10",
+        "id41"
+      ],
+      "similarity": 0.5726,
+      "crosses_splits": true
+    },
+    {
+      "ids": [
+        "id41",
+        "id56"
+      ],
+      "similarity": 0.5223,
+      "crosses_splits": true
+    },
+    {
+      "ids": [
+        "id43",
+        "id49"
+      ],
+      "similarity": 0.5171,
+      "crosses_splits": true
+    },
+    {
+      "ids": [
+        "id1",
+        "id19"
+      ],
+      "similarity": 0.5134,
+      "crosses_splits": false
+    },
+    {
+      "ids": [
+        "id5",
+        "id60"
+      ],
+      "similarity": 0.51,
+      "crosses_splits": false
+    },
+    {
+      "ids": [
+        "id10",
+        "id56"
+      ],
+      "similarity": 0.4922,
+      "crosses_splits": true
+    }
+  ]
+}

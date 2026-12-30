@@ -1,0 +1,106 @@
+{
+  "videos": {
+    "0": 500,
+    "1": 500
+  },
+  "frames": {
+    "0": 9977,
+    "1": 9991
+  },
+  "empty_folders": [],
+  "frames_per_video": {
+    "0": {
+      "1": 1,
+      "18": 1,
+      "19": 2,
+      "20": 496
+    },
+    "1": {
+      "16": 1,
+      "17": 1,
+      "18": 1,
+      "20": 497
+    }
+  },
+  "corrupt_images": [],
+  "non_jpg_files": 0,
+  "image_sizes": {
+    "0": {
+      "224x224": 9977
+    },
+    "1": {
+      "224x224": 9991
+    }
+  },
+  "jpeg_quant_sums": {
+    "0": {
+      "927": 9977
+    },
+    "1": {
+      "927": 9991
+    }
+  },
+  "exact_duplicate_frames": 100,
+  "duplicate_groups_across_videos": 37,
+  "frame_means": {
+    "0": {
+      "bytes": 11411.98,
+      "laplacian_var": 21.8,
+      "brightness": 97.15,
+      "contrast": 38.98
+    },
+    "1": {
+      "bytes": 11184.69,
+      "laplacian_var": 19.19,
+      "brightness": 98.31,
+      "contrast": 38.53
+    }
+  },
+  "source_resolutions": {
+    "0": {
+      "856x478": 134,
+      "942x500": 65,
+      "848x466": 36,
+      "850x472": 27,
+      "950x500": 15,
+      "848x472": 13,
+      "846x476": 13,
+      "852x480": 10
+    },
+    "1": {
+      "856x478": 91,
+      "944x500": 52,
+      "850x472": 45,
+      "848x466": 33,
+      "848x472": 22,
+      "846x474": 16,
+      "852x480": 15,
+      "950x500": 15
+    }
+  },
+  "source_medians": {
+    "0": {
+      "n_frames": 359.0,
+      "fps": 30.0,
+      "kbps": 951.0,
+      "pixels": 408208.0
+    },
+    "1": {
+      "n_frames": 335.0,
+      "fps": 30.0,
+      "kbps": 912.0,
+      "pixels": 401200.0
+    }
+  },
+  "shortcut_auc_per_video": {
+    "crop_bytes": 0.4292,
+    "crop_laplacian_var": 0.43,
+    "crop_brightness": 0.5242,
+    "crop_contrast": 0.483,
+    "source_n_frames": 0.4623,
+    "source_fps": 0.511,
+    "source_kbps": 0.4573,
+    "source_pixels": 0.4344,
+    "crop_frames_per_video": 0.501
+  }
+}
